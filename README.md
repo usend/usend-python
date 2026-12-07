@@ -29,16 +29,12 @@ Methods return the API's JSON as dicts and raise `usend.UsendError` (`status_cod
   `5xx` or network error when it carries an `idempotency_key`, so an email is never sent twice by a retry.
 - `smtp_settings(key)` / `usend.smtp_settings()` return SMTP settings (host `smtp.usend.et`, port 465 or 587).
 - Resources: `emails` (incl. `metrics`, `share`, `test`, `insights`), `batch`, `received`, `templates` (+ versions),
-  `domains` (+ claims, `insights`), `api_keys`, `audiences`, `segments`, `contacts` (+ imports, topics),
-  `contact_properties`, `topics`, `short_links` (+ `stats`), `broadcasts` (+ `cancel`, `duplicate`, `recipients`, `clicked_links`, `performance`),
-  `webhooks` (+ `rotate_secret`, events), `suppressions` (+ `create_batch`, `remove_batch`), `events`, `automations`
-  (+ `runs`), `inboxes` (`.labels`, `.threads`, `.drafts`), `logs`, `stats`, `tools`, `oauth`.
+  `domains` (+ claims, `insights`), `api_keys`, `short_links` (+ `stats`),
+  `webhooks` (+ `rotate_secret`, events), `suppressions` (+ `create_batch`, `remove_batch`), `inboxes` (`.labels`, `.threads`, `.drafts`), `logs`, `stats`, `tools`, `oauth`.
 - Every endpoint is described in `openapi/openapi.yaml` (OpenAPI 3.1) in the usend repository.
 
 ```python
-usend.events.send("order.paid", email="ann@example.com", payload={"total": 42})
 usend.suppressions.create_batch(["a@example.com", "b@example.com"])
-usend.broadcasts.recipients(broadcast_id, type="opened")  # `type` is required
 ```
 
 Send through SMTP; the API key is the password:
